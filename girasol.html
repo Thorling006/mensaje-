@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>🌻 Para la persona más especial 🌻</title>
+<style>
+  body {
+    background-color: #f7fafc;
+    text-align: center;
+    font-family: Arial, sans-serif;
+  }
+  h1 {
+    color: #111827;
+  }
+  p {
+    color: #374151;
+    font-style: italic;
+  }
+  canvas {
+    margin-top: 20px;
+    background-color: transparent;
+  }
+  button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<h1>🌻 Para la persona más especial 🌻</h1>
+<p>♪ La Gloria Eres Tú ♪</p>
+
+<!-- Botón para activar música -->
+<button id="playBtn">▶ Reproducir Música</button>
+
+<!-- Audio oculto -->
+<audio id="music" src="la_gloria_eres_tu.mp3" loop></audio>
+
+<!-- Lienzo para el girasol -->
+<canvas id="girasolCanvas" width="500" height="500"></canvas>
+
+<script>
+// DIBUJAR GIRASOL EN CANVAS
+const canvas = document.getElementById("girasolCanvas");
+const ctx = canvas.getContext("2d");
+const cx = canvas.width / 2;
+const cy = canvas.height / 2;
+
+function dibujarPetalo(x, y, angulo, largo, ancho, color) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angulo);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.quadraticCurveTo(ancho/2, -largo/2, 0, -largo);
+  ctx.quadraticCurveTo(-ancho/2, -largo/2, 0, 0);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+for (let i = 0; i < 24; i++) {
+  let ang = (i * Math.PI * 2) / 24;
+  dibujarPetalo(cx, cy, ang, 140, 40, "#ffce00");
+}
+
+for (let i = 0; i < 24; i++) {
+  let ang = (i * Math.PI * 2) / 24 + Math.PI / 24;
+  dibujarPetalo(cx, cy, ang, 120, 35, "#ffc000");
+}
+
+ctx.beginPath();
+ctx.fillStyle = "#7b4b27";
+ctx.arc(cx, cy, 40, 0, Math.PI * 2);
+ctx.fill();
+
+ctx.fillStyle = "#3c2415";
+const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+for (let n = 0; n < 200; n++) {
+  let r = 0.9 * Math.sqrt(n) * 4;
+  let theta = n * goldenAngle;
+  let x = cx + r * Math.cos(theta);
+  let y = cy + r * Math.sin(theta);
+  ctx.beginPath();
+  ctx.arc(x, y, 2, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+ctx.beginPath();
+ctx.strokeStyle = "#1e6f3d";
+ctx.lineWidth = 10;
+ctx.moveTo(cx, cy + 40);
+ctx.lineTo(cx, cy + 200);
+ctx.stroke();
+
+ctx.beginPath();
+ctx.fillStyle = "#37a866";
+ctx.moveTo(cx, cy + 120);
+ctx.quadraticCurveTo(cx - 80, cy + 100, cx - 60, cy + 180);
+ctx.quadraticCurveTo(cx - 20, cy + 160, cx, cy + 120);
+ctx.fill();
+
+ctx.beginPath();
+ctx.fillStyle = "#37a866";
+ctx.moveTo(cx, cy + 160);
+ctx.quadraticCurveTo(cx + 80, cy + 140, cx + 60, cy + 200);
+ctx.quadraticCurveTo(cx + 20, cy + 180, cx, cy + 160);
+ctx.fill();
+
+// CONTROL DE REPRODUCCIÓN DE AUDIO
+const playBtn = document.getElementById('playBtn');
+const music = document.getElementById('music');
+
+playBtn.addEventListener('click', () => {
+  music.play();
+  playBtn.disabled = true;
+  playBtn.textContent = "🎵 Música en reproducción";
+});
+</script>
+
+</body>
+</html>
